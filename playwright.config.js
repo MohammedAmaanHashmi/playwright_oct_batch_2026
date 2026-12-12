@@ -14,6 +14,12 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests',
+
+  //for each test in every spec file
+  // timeout: 1 * 60 * 1000,
+
+  expect: { timeout: 15000 },
+
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
@@ -33,6 +39,9 @@ export default defineConfig({
     trace: 'on',
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
+
+    actionTimeout: 20 * 1000,
+    navigationTimeout: 60 * 1000,
 
     launchOptions: {
       slowMo: 200
